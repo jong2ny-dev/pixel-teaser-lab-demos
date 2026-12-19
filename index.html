@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>픽셀티저랩 웹툴 데모 3종 | 견적메이트 · 예약매니저 · 리뷰답글 스튜디오</title>
+<meta name="description" content="소상공인을 위한 웹툴 라이브 데모 3종 — 견적메이트(맞춤 견적 계산기), 예약매니저(1인 살롱 예약 링크), 리뷰답글 스튜디오(리뷰 답글 3초 완성). 설치·회원가입 없이 바로 눌러볼 수 있습니다.">
+<meta name="author" content="픽셀티저랩">
+<meta name="theme-color" content="#12141c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="픽셀티저랩">
+<meta property="og:title" content="픽셀티저랩 웹툴 데모 3종">
+<meta property="og:description" content="견적 계산기 · 예약 링크 · 리뷰 답글 — 버튼 하나로 직접 눌러보는 소상공인용 웹툴 라이브 데모 3종.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312141c'/%3E%3Crect x='12' y='12' width='16' height='16' rx='4' fill='%230E7C6B'/%3E%3Crect x='36' y='12' width='16' height='16' rx='4' fill='%23B85772'/%3E%3Crect x='12' y='36' width='16' height='16' rx='4' fill='%23FF5B2E'/%3E%3Crect x='36' y='36' width='16' height='16' rx='4' fill='%23FFC24B'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0f1118; --bg2:#161925; --card:#1b1f2d; --card2:#222739;
+    --ink:#F4F6FB; --sub:#A7AFC4; --line:rgba(255,255,255,.09);
+    --teal:#2BB7A0; --rose:#E07C99; --orange:#FF7E52; --amber:#FFC24B;
+    --radius:24px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 480px at 12% -8%, rgba(43,183,160,.20), transparent 60%),
+      radial-gradient(900px 480px at 92% 4%, rgba(255,126,82,.16), transparent 60%),
+      var(--bg);
+    color:var(--ink); line-height:1.55; word-break:keep-all;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","NanumSquareRound",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+  header.top{padding:22px 0 0}
+  .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none}
+  .brand-mark{display:grid; grid-template-columns:1fr 1fr; gap:3px; width:26px; height:26px}
+  .brand-mark i{display:block; border-radius:3px}
+  .brand-mark i:nth-child(1){background:var(--teal)}
+  .brand-mark i:nth-child(2){background:var(--rose)}
+  .brand-mark i:nth-child(3){background:var(--orange)}
+  .brand-mark i:nth-child(4){background:var(--amber)}
+  .brand-name{font-weight:800; letter-spacing:-.01em; font-size:17px}
+  .brand-name small{display:block; font-size:10.5px; font-weight:600; letter-spacing:.14em; color:var(--sub); margin-top:1px}
+
+  .hero{padding:56px 0 30px}
+  .kicker{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.12em; color:var(--teal);
+    background:rgba(43,183,160,.12); border:1px solid rgba(43,183,160,.28); padding:6px 12px; border-radius:999px}
+  h1{font-size:clamp(30px, 6.2vw, 50px); line-height:1.16; letter-spacing:-.03em; margin:16px 0 14px; font-weight:850}
+  h1 em{font-style:normal; background:linear-gradient(90deg, var(--teal), var(--amber)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .lead{max-width:640px; color:var(--sub); font-size:clamp(15px, 2.3vw, 18px); margin:0}
+  .lead strong{color:var(--ink); font-weight:700}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+  .chip{font-size:12.5px; font-weight:650; color:var(--sub); border:1px solid var(--line); background:rgba(255,255,255,.035);
+    padding:6px 11px; border-radius:999px}
+
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:34px 0 16px}
+  .section-head h2{font-size:20px; letter-spacing:-.02em; margin:0; font-weight:800}
+  .section-head span{font-size:12.5px; color:var(--sub)}
+
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
+  .card{
+    position:relative; display:flex; flex-direction:column; background:linear-gradient(180deg, var(--card2), var(--card));
+    border:1px solid var(--line); border-radius:var(--radius); padding:24px 22px 22px; text-decoration:none;
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    box-shadow:0 10px 30px rgba(0,0,0,.22);
+  }
+  .card::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; border-radius:var(--radius) var(--radius) 0 0;
+    background:var(--accent); opacity:.9}
+  .card[data-accent="teal"]{--accent:var(--teal); --accent-soft:rgba(43,183,160,.14)}
+  .card[data-accent="rose"]{--accent:var(--rose); --accent-soft:rgba(224,124,153,.14)}
+  .card[data-accent="orange"]{--accent:var(--orange); --accent-soft:rgba(255,126,82,.14)}
+  .card:hover, .card:focus-visible{transform:translateY(-4px); border-color:color-mix(in srgb, var(--accent) 55%, transparent); box-shadow:0 16px 40px rgba(0,0,0,.32); outline:none}
+  .card:focus-visible{box-shadow:0 0 0 3px var(--accent-soft), 0 16px 40px rgba(0,0,0,.32)}
+
+  .card-top{display:flex; align-items:center; gap:12px; margin-bottom:14px}
+  .icon{display:grid; place-items:center; width:46px; height:46px; border-radius:14px; background:var(--accent-soft);
+    font-size:23px; line-height:1; flex:none}
+  .num{font-size:12px; font-weight:800; letter-spacing:.08em; color:var(--accent)}
+  .card h3{font-size:20px; letter-spacing:-.02em; margin:0; font-weight:820}
+  .tagline{color:var(--accent); font-size:13.5px; font-weight:700; margin:2px 0 10px}
+  .desc{color:var(--sub); font-size:14px; margin:0 0 14px}
+  .feat{list-style:none; padding:0; margin:0 0 18px; display:grid; gap:6px}
+  .feat li{position:relative; padding-left:18px; font-size:13.5px; color:#D9DEEC}
+  .feat li::before{content:""; position:absolute; left:2px; top:.52em; width:7px; height:7px; border-radius:2px; background:var(--accent)}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px}
+  .tag{font-size:11.5px; font-weight:650; color:var(--sub); background:rgba(255,255,255,.05); border:1px solid var(--line); padding:4px 8px; border-radius:8px}
+  .open{
+    margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--accent); color:#0e1017; font-weight:800; font-size:15px;
+    padding:13px 16px; border-radius:14px; letter-spacing:-.01em;
+  }
+  .open .arrow{transition:transform .18s ease}
+  .card:hover .open .arrow{transform:translateX(4px)}
+
+  .note{margin:30px 0 0; padding:16px 18px; border:1px dashed var(--line); border-radius:18px; color:var(--sub);
+    font-size:13px; background:rgba(255,255,255,.02)}
+  .note strong{color:var(--ink)}
+
+  footer{margin-top:44px; padding:26px 0 44px; border-top:1px solid var(--line); color:var(--sub); font-size:12.5px;
+    display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; align-items:center}
+
+  @media (max-width: 900px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding:40px 0 22px}
+    .card{padding:22px 20px 20px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important}
+  }
+  @media print{
+    body{background:#fff; color:#111}
+    .card{break-inside:avoid; box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="픽셀티저랩 웹툴 데모 홈">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">PIXEL TEASER LAB<small>픽셀티저랩 · 웹툴 데모</small></span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="kicker">LIVE DEMO · 샘플 3종</span>
+      <h1 id="hero-title">사장님 일을 줄여주는<br><em>웹툴 3종</em>, 직접 눌러보세요</h1>
+      <p class="lead">
+        설치도, 회원가입도 없습니다. 아래 카드를 누르면 <strong>견적 계산 · 예약 링크 · 리뷰 답글</strong>을
+        실제 화면 그대로 체험할 수 있습니다.
+      </p>
+      <div class="hero-meta" aria-hidden="true">
+        <span class="chip">모바일 우선 반응형</span>
+        <span class="chip">서버·유지비 0원 정적 페이지</span>
+        <span class="chip">버튼 하나로 바로 체험</span>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>데모 3종</h2>
+      <span>카드를 누르면 바로 열립니다</span>
+    </div>
+
+    <section class="grid" aria-label="웹툴 데모 목록">
+
+      <a class="card" data-accent="teal" href="./estimate-mate/">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">🧮</span>
+          <div>
+            <div class="num">DEMO 01</div>
+            <h3>견적메이트</h3>
+          </div>
+        </div>
+        <div class="tagline">30초 맞춤 견적 계산기</div>
+        <p class="desc">면적과 옵션만 고르면 항목별 예상 견적과 상담 카드가 실시간으로 완성되는 소상공인용 견적 웹툴입니다.</p>
+        <ul class="feat">
+          <li>면적·옵션·추가 작업 → 실시간 견적 계산</li>
+          <li>할인·부가세(10%) 분리 표기 + 상담 카드 복사</li>
+          <li>견적서 인쇄 / PDF 저장 · 업종 3탭 전환</li>
+        </ul>
+        <div class="tags"><span class="tag">입주청소</span><span class="tag">인테리어</span><span class="tag">이사</span></div>
+        <span class="open">바로 열기 <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="card" data-accent="rose" href="./booking-manager/">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">📅</span>
+          <div>
+            <div class="num">DEMO 02</div>
+            <h3>예약매니저</h3>
+          </div>
+        </div>
+        <div class="tagline">1인 살롱 미니 예약 링크</div>
+        <p class="desc">시술 코스, 날짜, 시간을 고르면 카톡·문자로 보낼 예약 요약 카드가 완성되는 1인 샵용 예약 링크입니다.</p>
+        <ul class="feat">
+          <li>코스 선택 + 14일 달력(휴무일 자동 비활성)</li>
+          <li>마감·시간 부족 슬롯 자동 처리</li>
+          <li>예약 요약 카드 원클릭 복사 · 유의사항 안내</li>
+        </ul>
+        <div class="tags"><span class="tag">네일</span><span class="tag">미용실</span><span class="tag">1인 샵</span></div>
+        <span class="open">바로 열기 <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="card" data-accent="orange" href="./review-studio/">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">💬</span>
+          <div>
+            <div class="num">DEMO 03</div>
+            <h3>리뷰답글 스튜디오</h3>
+          </div>
+        </div>
+        <div class="tagline">리뷰 답글 3초 완성</div>
+        <p class="desc">별점·매장 톤·상황 키워드를 고르고 손님 리뷰를 붙여넣으면 3가지 스타일 답글이 즉시 완성됩니다.</p>
+        <ul class="feat">
+          <li>별점 5~1 · 매장 톤 3종(친근/정중/유머)</li>
+          <li>리뷰에서 상황 키워드 자동 감지</li>
+          <li>3가지 스타일 답글 즉시 생성 · 원클릭 복사</li>
+        </ul>
+        <div class="tags"><span class="tag">배민</span><span class="tag">쿠팡이츠</span><span class="tag">네이버 플레이스</span></div>
+        <span class="open">바로 열기 <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+
+    </section>
+
+    <p class="note">
+      <strong>안내</strong> — 화면에 나오는 업체명·연락처·단가·날짜는 모두 체험용 <strong>가상 예시</strong>이며,
+      실제 주문·결제·예약 접수는 이뤄지지 않습니다. 각 데모는 브라우저 안에서만 동작하는 샘플입니다.
+    </p>
+  </main>
+
+  <footer>
+    <span>© 2026 픽셀티저랩 (PIXEL TEASER LAB)</span>
+    <span>웹툴 샘플 3종 · GitHub Pages</span>
+  </footer>
+</div>
+</body>
+</html>

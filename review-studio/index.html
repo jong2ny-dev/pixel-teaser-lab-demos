@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리뷰답글 스튜디오 | 배민·쿠팡이츠·네이버 플레이스 리뷰 답글 3초 완성 (샘플)</title>
+<meta name="description" content="별점·매장 톤·상황 키워드를 고르고 손님 리뷰를 붙여넣으면 3가지 스타일 답글이 즉시 완성되는 사장님용 리뷰 답글 웹툴 샘플입니다.">
+<style>
+  :root{
+    --bg:#FFF7F0; --card:#FFFFFF; --ink:#1E1A17; --sub:#71675F; --line:#F0E3D7; --line2:#E8D6C7;
+    --brand:#FF5B2E; --brand-dark:#D2401A; --brand-soft:#FFEDE4; --brand-soft2:#FFF4EE;
+    --mint:#0E9F7B; --mint-soft:#E3F7F1; --amber:#FFB224; --amber-soft:#FFF3D9;
+    --ring:rgba(255,91,46,.20);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.5; word-break:keep-all;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","NanumSquareRound",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,textarea{font-family:inherit}
+  .container{max-width:1080px; margin:0 auto; padding:0 16px 56px}
+
+  /* ── top ── */
+  .top{max-width:1080px; margin:0 auto; padding:18px 16px 10px}
+  .top-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px; justify-content:space-between}
+  .sample-pill{display:inline-flex; font-size:10.5px; font-weight:800; letter-spacing:.01em; color:var(--brand-dark); background:var(--brand-soft); padding:5px 10px; border-radius:999px}
+  .top-badge{font-size:11px; font-weight:700; color:var(--sub); background:#fff; border:1px solid var(--line); padding:5px 10px; border-radius:999px}
+  .top h1{margin:14px 0 6px; font-size:clamp(28px,8.2vw,40px); line-height:1.15; font-weight:900; letter-spacing:-.04em}
+  .top h1 span{color:var(--brand)}
+  .top-sub{margin:0; font-size:13.5px; color:var(--sub); line-height:1.55}
+  .top-sub b{color:var(--ink); font-weight:800}
+
+  /* ── layout ── */
+  .layout{display:block}
+  .card{background:var(--card); border:1.5px solid var(--line); border-radius:22px; padding:16px; box-shadow:0 8px 22px rgba(160,90,40,.06)}
+
+  .field-line{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+  .field-line label{font-size:12px; font-weight:800; color:var(--sub); flex:none; width:46px}
+  .field-line input{flex:1; padding:11px 13px; border-radius:13px; border:1.5px solid var(--line); background:#fff; font-size:14.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s}
+  .field-line input:focus{border-color:var(--brand); box-shadow:0 0 0 4px var(--ring)}
+
+  .field-block{margin-bottom:14px}
+  .field-label{display:flex; align-items:baseline; gap:6px; font-size:12px; font-weight:800; color:var(--sub); margin-bottom:7px; letter-spacing:.01em}
+  .field-label small{font-size:10.5px; font-weight:700; color:#A99C92}
+  .field-label small.right{margin-left:auto}
+
+  .rating-row{display:grid; grid-template-columns:repeat(5,1fr); gap:6px}
+  .rate-btn{display:flex; flex-direction:column; align-items:center; gap:0; padding:8px 0 7px; border-radius:13px; border:1.5px solid var(--line); background:#fff; cursor:pointer; transition:all .15s; color:var(--ink)}
+  .rt-star{font-size:15px; line-height:1.15; color:var(--amber)}
+  .rt-num{font-size:11px; font-weight:800}
+  .rate-btn.is-on{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 6px 14px var(--ring)}
+  .rate-btn.is-on .rt-star{color:#fff}
+  .rate-btn:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+
+  .tone-row{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+  .tone-btn{padding:10px 4px; border-radius:13px; border:1.5px solid var(--line); background:#fff; cursor:pointer; font-size:12px; font-weight:800; letter-spacing:-.02em; color:var(--ink); transition:all .15s; white-space:nowrap}
+  .tone-btn.is-on{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 6px 14px var(--ring)}
+  .tone-btn:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+
+  .kw-row{display:flex; flex-wrap:wrap; gap:6px}
+  .kw-chip{display:inline-flex; align-items:center; gap:4px; padding:7px 10px; border-radius:999px; border:1.5px solid var(--line); background:#fff; font-size:12px; font-weight:700; color:#5E544C; cursor:pointer; transition:all .15s; letter-spacing:-.01em}
+  .kw-chip.is-on{background:var(--brand-soft); border-color:var(--brand); color:var(--brand-dark); font-weight:800}
+  .kw-chip:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+  .auto-line{margin-top:7px; font-size:11px; font-weight:700; color:var(--brand-dark); background:var(--brand-soft2); border:1px dashed #FFD5C2; padding:6px 9px; border-radius:10px; line-height:1.45}
+
+  textarea#reviewText{width:100%; padding:12px 13px; border-radius:14px; border:1.5px solid var(--line); background:#fff; font-size:13.5px; line-height:1.6; color:var(--ink); outline:none; resize:vertical; min-height:96px; transition:border-color .15s, box-shadow .15s}
+  textarea#reviewText::placeholder{color:#B7AAA0}
+  textarea#reviewText:focus{border-color:var(--brand); box-shadow:0 0 0 4px var(--ring)}
+  .sample-row{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:8px}
+  .sample-row > span{font-size:10.5px; font-weight:800; color:#A99C92; margin-right:1px}
+  .sample-btn{border:0; background:#F6EFE8; color:#6B5E54; font-size:11px; font-weight:800; padding:6px 9px; border-radius:999px; cursor:pointer; transition:background .15s}
+  .sample-btn:hover{background:#F1E4D8}
+  .sample-btn:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+
+  .form-hint{margin:0 0 8px; font-size:11.5px; font-weight:700; color:#C43C16; background:#FFEDE6; padding:8px 10px; border-radius:10px}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border:0; border-radius:15px; padding:14px 16px; font-size:14px; font-weight:800; letter-spacing:-.01em; cursor:pointer; transition:transform .08s ease, box-shadow .15s, opacity .15s; font-family:inherit}
+  .btn:active{transform:scale(.985)}
+  .btn:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+  .btn-primary{background:linear-gradient(135deg,#FF6B3D,#F0431B); color:#fff; box-shadow:0 10px 20px rgba(240,67,27,.26)}
+  .btn-soft{background:#fff; border:1.5px solid var(--line2); color:var(--ink)}
+  .btn-gen{width:100%; padding:16px; font-size:15.5px; border-radius:16px}
+  .gen-note{margin:8px 0 0; font-size:11px; color:#A99C92; text-align:center; font-weight:600}
+
+  /* ── results ── */
+  .results{margin-top:18px}
+  .results-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 2px 10px; flex-wrap:wrap}
+  .results-head h2{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.025em}
+  .gen-meta{font-size:11px; font-weight:800; color:var(--mint); background:var(--mint-soft); padding:5px 10px; border-radius:999px}
+  .results-empty{text-align:center; padding:30px 16px; border:1.5px dashed var(--line2); border-radius:20px; background:rgba(255,255,255,.55)}
+  .re-ico{font-size:28px; line-height:1}
+  .results-empty b{display:block; margin-top:8px; font-size:13.5px; font-weight:800}
+  .results-empty p{margin:5px 0 0; font-size:12px; color:var(--sub); line-height:1.55}
+  .reply-list{display:flex; flex-direction:column; gap:10px}
+  .reply-card{background:#fff; border:1.5px solid var(--line); border-radius:20px; padding:14px 14px 12px; box-shadow:0 6px 16px rgba(160,90,40,.05)}
+  .reply-card.is-rec{border-color:#FFC9B3; box-shadow:0 8px 20px rgba(255,91,46,.10)}
+  .rc-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+  .rc-title{display:inline-flex; align-items:center; gap:5px; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+  .rc-ico{font-size:15px}
+  .rc-rec{font-size:9.5px; font-weight:900; color:#fff; background:var(--brand); padding:2px 7px; border-radius:999px}
+  .rc-desc{font-size:11px; color:var(--sub); font-weight:600; margin-left:auto}
+  .rc-text{margin:0 0 10px; font-size:13.5px; line-height:1.68; letter-spacing:-.01em; color:#2A2520; white-space:pre-wrap}
+  .rc-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; border-top:1px dashed var(--line); padding-top:10px}
+  .rc-len{font-size:11px; font-weight:700; color:var(--sub)}
+  .copy-btn{border:0; border-radius:999px; background:var(--ink); color:#fff; font-size:12px; font-weight:800; padding:8px 15px; cursor:pointer; transition:background .15s, transform .08s}
+  .copy-btn:active{transform:scale(.96)}
+  .copy-btn.is-done{background:var(--mint)}
+  .copy-btn:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+  .results-foot{margin-top:10px; display:flex; justify-content:flex-end}
+  .results-foot .btn{width:100%; font-size:13px; padding:12px 14px}
+
+  .footer{text-align:center; font-size:11.5px; color:var(--sub); padding:24px 12px 0; line-height:1.65}
+
+  .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 8px); background:#231C18; color:#fff; padding:11px 16px; border-radius:999px; font-size:12.5px; font-weight:700; opacity:0; pointer-events:none; transition:all .22s; z-index:50; max-width:calc(100vw - 32px); text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  @media (min-width:720px){
+    .top{padding:28px 16px 12px}
+    .top-sub{font-size:14.5px}
+    .card{padding:20px}
+    .reply-list{display:grid; grid-template-columns:repeat(3,1fr); align-items:start; gap:12px}
+    .results-foot .btn{width:auto}
+  }
+  @media (min-width:980px){
+    .layout{display:grid; grid-template-columns:400px minmax(0,1fr); gap:22px; align-items:start}
+    .setup-col{position:sticky; top:18px}
+    .results{margin-top:0}
+    .reply-list{grid-template-columns:1fr; gap:12px}
+    .rc-text{font-size:14.5px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="sample-pill">픽셀티저랩 DEMO SAMPLE</span>
+      <span class="top-badge">🍔 배민 · 🛵 쿠팡이츠 · ⭐ 네이버 플레이스</span>
+    </div>
+    <h1>💬 리뷰답글 <span>스튜디오</span></h1>
+    <p class="top-sub">손님 리뷰를 붙여넣으면 <b>3가지 스타일 답글</b>이 즉시 완성돼요.<br>서버·API 키 없이 브라우저에서 바로 동작해요.</p>
+  </header>
+
+  <main class="container">
+    <div class="layout">
+      <div class="setup-col">
+        <section class="card setup" aria-label="리뷰 답글 설정">
+          <div class="field-line">
+            <label for="storeName">매장명</label>
+            <input id="storeName" type="text" value="달빛분식" maxlength="20" placeholder="예: 달빛분식" autocomplete="off">
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">별점</div>
+            <div class="rating-row" id="ratingRow" role="radiogroup" aria-label="별점 선택">
+              <button type="button" class="rate-btn is-on" data-rating="5" role="radio" aria-checked="true"><span class="rt-star">★</span><span class="rt-num">5점</span></button>
+              <button type="button" class="rate-btn" data-rating="4" role="radio" aria-checked="false"><span class="rt-star">★</span><span class="rt-num">4점</span></button>
+              <button type="button" class="rate-btn" data-rating="3" role="radio" aria-checked="false"><span class="rt-star">★</span><span class="rt-num">3점</span></button>
+              <button type="button" class="rate-btn" data-rating="2" role="radio" aria-checked="false"><span class="rt-star">★</span><span class="rt-num">2점</span></button>
+              <button type="button" class="rate-btn" data-rating="1" role="radio" aria-checked="false"><span class="rt-star">★</span><span class="rt-num">1점</span></button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">매장 톤</div>
+            <div class="tone-row" id="toneRow" role="group" aria-label="매장 말투 선택">
+              <button type="button" class="tone-btn is-on" data-tone="friendly" aria-pressed="true">😊 친근하게</button>
+              <button type="button" class="tone-btn" data-tone="formal" aria-pressed="false">🙇 정중하게</button>
+              <button type="button" class="tone-btn" data-tone="witty" aria-pressed="false">😎 유머 한 스푼</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">상황 키워드 <small>복수 선택 · 리뷰에서 자동 감지돼요</small></div>
+            <div class="kw-row" id="kwRow" role="group" aria-label="상황 키워드 선택"></div>
+            <div class="auto-line" id="autoLine" hidden></div>
+          </div>
+
+          <div class="field-block" style="margin-bottom:12px">
+            <div class="field-label">손님 리뷰 <small class="right" id="charCount">0자</small></div>
+            <textarea id="reviewText" rows="4" maxlength="400" placeholder="손님 리뷰를 붙여넣어 주세요. 예: 배달이 좀 늦었지만 음식은 진짜 맛있었어요!"></textarea>
+            <div class="sample-row">
+              <span>예시 리뷰</span>
+              <button type="button" class="sample-btn" data-sample="0">⭐5 칭찬</button>
+              <button type="button" class="sample-btn" data-sample="1">⭐2 배달지연</button>
+              <button type="button" class="sample-btn" data-sample="2">⭐1 누락·불만</button>
+            </div>
+          </div>
+
+          <p class="form-hint" id="formHint" hidden></p>
+          <button type="button" class="btn btn-primary btn-gen" id="genBtn">✨ 3가지 스타일 답글 만들기</button>
+          <p class="gen-note">⚡ 0.1초 즉시 완성 · AI API 없이 한국어 템플릿 조합 엔진</p>
+        </section>
+      </div>
+
+      <section class="results" id="results" aria-live="polite">
+        <div class="results-head" id="resultsHead" hidden>
+          <h2>생성된 답글 3종</h2>
+          <span class="gen-meta" id="genMeta"></span>
+        </div>
+        <div class="results-empty" id="resultsEmpty">
+          <div class="re-ico" aria-hidden="true">✨</div>
+          <b>아직 만든 답글이 없어요</b>
+          <p>손님 리뷰를 입력하고 버튼을 누르면<br>스타일이 다른 답글 3개가 바로 나와요.</p>
+        </div>
+        <div class="reply-list" id="replyList"></div>
+        <div class="results-foot" id="resultsFoot" hidden>
+          <button type="button" class="btn btn-soft" id="copyAllBtn">📋 3가지 답글 전체 복사</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">© 픽셀티저랩 샘플 · 매장명·리뷰·답글은 예시입니다. 실제 매장명·업종·말투에 맞게 수정해 드려요.</footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   1. 키워드 · 예시 리뷰
+   ══════════════════════════════════════════════════════════════ */
+const KWS = [
+  { id: 'delay',   icon: '🛵', label: '배달지연',    re: /(배달|배송).{0,10}(늦|오래|지연|걸)|(늦|오래|지연).{0,6}(배달|배송)/ },
+  { id: 'missing', icon: '📦', label: '주문누락·오배송', re: /(누락|빠(지|졌|져)|안\s?왔|덜\s?왔|오배송|잘못\s?왔|다른\s?메뉴)/ },
+  { id: 'thanks',  icon: '💝', label: '서비스감사',   re: /(감사|고마|덕분|최고|행복)/ },
+  { id: 'kind',    icon: '😊', label: '친절응대',    re: /(친절|웃음|인사|기분\s?좋)/ },
+  { id: 'taste',   icon: '😋', label: '맛·품질',     re: /(맛있|존맛|맛집|맛나|맛은|맛도)/ },
+  { id: 'value',   icon: '💰', label: '양·가성비',   re: /(양(이|도|은)?\s?많|가성비|푸짐|저렴|합리적|싸게|싸고)/ },
+  { id: 'pack',    icon: '🥡', label: '포장·위생',   re: /(포장|위생|깔끔|청결)/ },
+  { id: 'reorder', icon: '🔁', label: '재주문유도',  re: /(또\s?(시킬|주문|먹|올)|재주문|재방문|다음에|다음에도)/ }
+];
+const KW = Object.fromEntries(KWS.map(k => [k.id, k]));
+
+/* 답글에 넣을 키워드 우선순위 (부정 → 긍정 → 재주문) */
+const ORDER = ['missing', 'delay', 'taste', 'value', 'pack', 'kind', 'thanks', 'reorder'];
+
+const SAMPLES = [
+  { rating: 5, text: '진짜 맛있어요!! 양도 많고 포장도 깔끔했어요. 사장님도 친절하시고 다음에 또 시킬게요 👍' },
+  { rating: 2, text: '배달이 50분이나 걸렸어요... 음식은 먹을 만했는데 배달이 너무 늦어서 아쉽네요 ㅠㅠ' },
+  { rating: 1, text: '주문한 떡볶이가 빠져서 왔어요. 그리고 국물이 너무 짜요... 다시는 안 시킬 것 같아요.' }
+];
+
+/* ══════════════════════════════════════════════════════════════
+   2. 한국어 문장 뱅크 (톤 3종 × 별점 3구간)
+   ══════════════════════════════════════════════════════════════ */
+const OPENERS = {
+  friendly: {
+    high: (s) => `${s}에 이렇게 좋은 리뷰를 남겨주셔서 정말 감사해요!`,
+    mid:  (s) => `${s}에 솔직한 리뷰 남겨주셔서 감사해요. 아쉬운 점도 귀 기울여 볼게요.`,
+    low:  (s) => `${s} 사장이에요. 불편하게 해드려 정말 죄송해요 🥲`
+  },
+  formal: {
+    high: (s) => `안녕하세요, ${s}입니다. 소중한 리뷰 남겨주셔서 진심으로 감사드립니다.`,
+    mid:  (s) => `안녕하세요, ${s}입니다. 솔직한 리뷰 남겨주셔서 감사드리며, 아쉬우셨던 부분도 꼼꼼히 살피겠습니다.`,
+    low:  (s) => `안녕하세요, ${s}입니다. 이용에 불편을 드려 진심으로 사과드립니다.`
+  },
+  witty: {
+    high: (s, r) => `${s} 주인장 등장! ${'⭐'.repeat(r)} 이 리뷰 덕에 오늘 하루가 벌써 신났어요 😎`,
+    mid:  (s) => `${s} 주인장입니다. 솔직한 리뷰 감사해요 — 잘한 건 더 잘하고, 아쉬운 건 고치러 갑니다 🛠️`,
+    low:  (s) => `${s} 주인장입니다… 이 리뷰를 세 번 읽고 반성문을 썼어요 🥲`
+  }
+};
+
+const SHORT_OPENERS = {
+  friendly: {
+    high: (s) => `${s} 리뷰 감사해요! 🙂`,
+    mid:  (s) => `${s} 솔직한 리뷰 감사해요.`,
+    low:  (s) => `${s} 사장이에요, 불편하게 해드려 죄송해요.`
+  },
+  formal: {
+    high: (s) => `${s}입니다. 소중한 리뷰 감사드립니다.`,
+    mid:  (s) => `${s}입니다. 솔직한 리뷰 감사드립니다.`,
+    low:  (s) => `${s}입니다. 불편을 드려 사과드립니다.`
+  },
+  witty: {
+    high: (s, r) => `${s} 주인장 등장! 오늘 별점 ${'⭐'.repeat(r)} 최고예요!`,
+    mid:  (s) => `${s} 주인장입니다, 솔직한 리뷰 감사해요!`,
+    low:  (s) => `${s} 주인장, 이 리뷰 보고 반성 중입니다 🥲`
+  }
+};
+
+const KW_LONG = {
+  missing: {
+    friendly: '주문하신 메뉴가 빠지거나 잘못 담겨 더 아쉬우셨을 텐데, 포장 전 더블체크로 같은 일이 없게 할게요. 해당 주문은 매장으로 연락 주시면 바로 해결해 드릴게요.',
+    formal: '주문 메뉴 누락·오배송이 생기지 않도록 포장 전 이중 확인을 강화하겠습니다. 해당 주문은 매장으로 연락 주시면 신속히 처리해 드리겠습니다.',
+    witty: '메뉴 하나가 미아가 됐네요… 포장대 점검을 두 번으로 늘렸으니 이번엔 꼭 다 모여서 출발할게요. 매장으로 연락 주시면 바로 챙겨드릴게요!'
+  },
+  delay: {
+    friendly: '배달이 늦어 기다리시는 동안 속상하셨을 텐데, 조리·출발 시간을 다시 점검해서 더 빠르게 받아보실 수 있게 할게요.',
+    formal: '배달이 지연되어 기다리시는 동안 불편하셨을 텐데, 조리 및 출발 시간을 다시 점검하여 개선하겠습니다.',
+    witty: '배달이 너무 늦어 배고픔이 화를 냈을 텐데… 출발 시간을 저희가 단단히 잡아두겠습니다 🏃💨'
+  },
+  reorder: {
+    friendly: '다음에도 기분 좋게 주문하실 수 있게 미리 준비해 둘게요. 또 만나요!',
+    formal: '다음 주문에서도 만족드릴 수 있도록 정성껏 준비하겠습니다. 다시 찾아주시면 감사하겠습니다.',
+    witty: '다음 주문 알림 켜놓고 기다려 주세요. 오늘보다 더 맛있게 갈게요 😉'
+  },
+  taste: {
+    friendly: '맛있게 드셨다니 다행이에요! 재료와 간을 매일 꼼꼼히 챙기고 있어요.',
+    formal: '음식의 맛과 품질을 좋게 평가해 주셔서 감사합니다. 신선한 재료와 조리 과정을 한 번 더 살피겠습니다.',
+    witty: '맛있다는 말은 저희에게 벽시계가 1시간 빨라지는 주문이에요. 계속 맛있게 만들게요! 🕰️'
+  },
+  value: {
+    friendly: '양과 가격 모두 만족하셨다니 뿌듯해요! 앞으로도 양은 푸짐하게, 가격은 착하게 챙길게요.',
+    formal: '양과 가격에 만족해 주셔서 감사합니다. 앞으로도 합리적인 가격과 푸짐한 양을 유지하겠습니다.',
+    witty: '양 많은 건 저희의 자존심인데 알아봐 주셔서 감사합니다 😎 배부르게 또 모시겠습니다.'
+  },
+  pack: {
+    friendly: '포장과 위생까지 챙겨 봐주셔서 감사해요! 매일 깨끗하게 준비해 보내드릴게요.',
+    formal: '포장과 위생을 좋게 봐주셔서 감사합니다. 위생 관리를 꾸준히 이어가겠습니다.',
+    witty: '이중 포장과 매일 청소는 저희의 기본기입니다. 깔끔함은 계속 갑니다 ✨'
+  },
+  kind: {
+    friendly: '친절하다고 말씀해 주셔서 저희도 기분이 좋아요! 다음에도 웃는 얼굴로 맞이할게요.',
+    formal: '친절한 응대를 좋게 봐주셔서 감사합니다. 앞으로도 한 분 한 분에게 정성껏 응대하겠습니다.',
+    witty: '친절함이 저희 기본값인데 알아봐 주시니 신나서 오늘 더 친절해집니다 😄'
+  },
+  thanks: {
+    friendly: '칭찬해 주신 부분은 매일 더 잘 챙길 수 있게 큰 힘이 됐어요. 감사합니다!',
+    formal: '남겨주신 칭찬은 더 나은 서비스로 보답하겠습니다. 감사합니다.',
+    witty: '칭찬은 냉장고에 붙여두고 매일 봅니다. 앞으로도 더 신나게 할게요 😆'
+  }
+};
+
+const KW_SHORT = {
+  missing: {
+    friendly: '메뉴 누락·오배송 죄송해요. 매장으로 연락 주시면 바로 해결해 드릴게요.',
+    formal: '누락·오배송이 없도록 포장 전 이중 확인을 강화하겠습니다. 매장으로 연락 주시면 신속히 처리해 드리겠습니다.',
+    witty: '메뉴가 미아가 됐네요… 매장으로 연락 주시면 바로 챙겨드릴게요.'
+  },
+  delay: {
+    friendly: '배달이 늦어 기다리셨을 텐데, 출발 시간을 더 빠르게 잡을게요.',
+    formal: '배달 지연으로 기다리시게 한 점, 출발 시간을 더 빠르게 잡아 개선하겠습니다.',
+    witty: '배달이 늦어 배고프셨을 텐데, 다음엔 더 빨리 달리겠습니다 🏃'
+  },
+  reorder: {
+    friendly: '다음 주문도 기분 좋게 준비해 둘게요!',
+    formal: '다음 주문에서도 만족드리도록 준비하겠습니다.',
+    witty: '다음 주문 알림 켜놓고 기다려 주세요 😉'
+  },
+  taste: {
+    friendly: '맛있게 드셨다니 다행이에요! 재료를 늘 꼼꼼히 챙겨요.',
+    formal: '맛과 품질을 좋게 평가해 주셔서 감사합니다.',
+    witty: '맛있다니 벽시계가 빨라지네요 🕰️ 계속 맛있게 만들게요!'
+  },
+  value: {
+    friendly: '푸짐한 양과 착한 가격, 계속 챙길게요!',
+    formal: '양과 가격에 만족해 주셔서 감사합니다.',
+    witty: '푸짐함은 저희 자존심입니다 😎 계속 배부르게 모시겠습니다.'
+  },
+  pack: {
+    friendly: '포장과 위생까지 봐주셔서 감사해요!',
+    formal: '포장과 위생을 좋게 봐주셔서 감사합니다.',
+    witty: '깔끔함은 저희 기본기입니다 ✨'
+  },
+  kind: {
+    friendly: '친절하다니 기뻐요! 다음에도 웃는 얼굴로 맞이할게요.',
+    formal: '친절한 응대를 좋게 봐주셔서 감사합니다.',
+    witty: '친절은 기본값입니다, 더 친절하게 할게요 😄'
+  },
+  thanks: {
+    friendly: '칭찬 감사해요! 앞으로도 더 열심히 할게요.',
+    formal: '남겨주신 칭찬에 감사드립니다. 더 나은 서비스로 보답하겠습니다.',
+    witty: '칭찬 감사합니다, 냉장고에 붙여둘게요 😆'
+  }
+};
+
+const RATING_LINE = {
+  low: {
+    friendly: '부족한 부분은 바로잡아서 다음에는 꼭 더 나은 모습으로 보답할게요.',
+    formal: '부족한 부분을 바로잡아 다음에는 더 나은 모습으로 보답하겠습니다.',
+    witty: '다음엔 오늘의 저를 이겨보겠습니다. 한 번만 더 기회 주세요 🙏'
+  },
+  mid: {
+    friendly: '조금만 더 신경 써서 다음엔 만족스럽게 해드릴게요!',
+    formal: '조금 더 세심하게 살펴 다음에는 만족드릴 수 있도록 하겠습니다.',
+    witty: '부족한 1점, 저희가 다음 주문에서 채워보겠습니다 💪'
+  },
+  high: {
+    friendly: '앞으로도 정성껏 준비할게요. 오늘 하루도 기분 좋은 하루 보내세요!',
+    formal: '앞으로도 정성껏 준비하겠습니다. 좋은 하루 보내세요.',
+    witty: '앞으로도 이 맛 그대로 갑니다. 오늘도 좋은 하루 보내세요! ✨'
+  }
+};
+
+const DEFAULT_LINE = {
+  high: {
+    friendly: '맛있게 즐겨주셨다니 더할 나위 없이 기뻐요!',
+    formal: '만족스러운 이용이 되셨다니 큰 보람을 느낍니다.',
+    witty: '이런 리뷰는 오늘의 최고 선물이에요 🎁'
+  },
+  mid: {
+    friendly: '조금 아쉬우셨던 부분도 살펴서 더 신경 쓸게요.',
+    formal: '아쉬우셨던 부분을 살펴 더 나은 서비스로 보답하겠습니다.',
+    witty: '아쉬우셨던 부분은 메모해 두고 바로 고치겠습니다 ✏️'
+  },
+  low: {
+    friendly: '불편하셨던 부분은 하나씩 챙겨서 꼭 고치겠습니다.',
+    formal: '불편하셨던 부분은 하나씩 점검하여 개선하겠습니다.',
+    witty: '오늘의 부족함은 바로 고치겠습니다 🙏'
+  }
+};
+
+const SHORT_DEFAULT = {
+  high: {
+    friendly: '정성껏 준비한 한 끼가 잘 맞으셨다니 기뻐요!',
+    formal: '정성껏 준비한 음식이 만족스러우셨다니 보람을 느낍니다.',
+    witty: '오늘도 정성껏 준비했습니다, 별점도 잘 받았어요 😎'
+  },
+  mid: {
+    friendly: '아쉬우셨던 부분은 더 신경 쓸게요.',
+    formal: '아쉬우셨던 부분은 더 세심히 살피겠습니다.',
+    witty: '아쉬우셨던 1점, 다음 주문에서 채워볼게요 💪'
+  },
+  low: {
+    friendly: '부족한 부분은 바로 고쳐서 더 노력할게요.',
+    formal: '부족한 부분은 바로 고쳐 더 나은 모습으로 보답하겠습니다.',
+    witty: '오늘의 부족함은 바로 고치겠습니다 🙏'
+  }
+};
+
+const SHORT_CLOSE = {
+  friendly: { high: '또 뵙겠습니다!', mid: '조금 더 신경 쓸게요!', low: '조금 더 노력하겠습니다!' },
+  formal:   { high: '좋은 하루 보내세요.', mid: '더 세심히 챙기겠습니다.', low: '더 나은 모습으로 보답하겠습니다.' },
+  witty:    { high: '또 모시겠습니다 😎', mid: '다음엔 더 좋게 갈게요!', low: '한 번 더 기회 주세요 🙏' }
+};
+
+const INVITE = {
+  high: {
+    friendly: '다음 주문 때 더 만족드릴 수 있게 미리 준비해 둘게요. 또 뵙겠습니다!',
+    formal: '다음에도 만족드릴 수 있도록 정성껏 준비하겠습니다. 다시 찾아주시면 감사하겠습니다.',
+    witty: '다음 주문하면 저희가 살짝 더 신나서 만들지도 몰라요 😉 또 만나요!'
+  },
+  mid: {
+    friendly: '다음에는 더 만족스러운 한 끼 드릴 수 있게 준비해 둘게요. 한 번 더 불러주세요!',
+    formal: '다음에는 더 만족드릴 수 있도록 준비하겠습니다. 다시 찾아주시면 감사하겠습니다.',
+    witty: '다음 주문 땐 웃으면서 받을 수 있게 준비해 둘게요 😉 한 번 더 불러주세요!'
+  },
+  low: {
+    friendly: '다음에는 꼭 더 나은 모습으로 보답하고 싶어요. 다시 한 번 기회 주시면 감사하겠습니다.',
+    formal: '다음에는 꼭 더 나은 모습으로 보답하겠습니다. 다시 한 번 기회를 주시면 감사하겠습니다.',
+    witty: '다음엔 웃으면서 리뷰 써주실 수 있게 준비해 둘게요 🙏 한 번 더 불러주세요!'
+  }
+};
+
+const SIGN = {
+  friendly: (s) => `— ${s} 사장 드림`,
+  formal: (s) => `— ${s} 드림`,
+  witty: (s) => `— ${s} 주인장`
+};
+
+const STYLES = [
+  { id: 'warm',   ico: '💗', name: '공감 다정형',   desc: '정성 가득 · 가장 무난한 답글' },
+  { id: 'short',  ico: '⚡', name: '짧고 간결형',   desc: '바쁠 때 바로 붙여넣기' },
+  { id: 'invite', ico: '🔁', name: '재방문 초대형', desc: '다음 주문을 부르는 마무리' }
+];
+
+/* ══════════════════════════════════════════════════════════════
+   3. 문장 조합 엔진 (0.1초 즉시 생성)
+   ══════════════════════════════════════════════════════════════ */
+function orderedKws(set) { return ORDER.filter(id => set.has(id)); }
+
+function pickWarm(kws, cls) {
+  const hasRe = kws.includes('reorder') && cls !== 'low';
+  const base = kws.filter(k => k !== 'reorder');
+  if (!hasRe) return base.slice(0, 3);
+  return [...base.slice(0, 2), 'reorder'];
+}
+
+function buildReply(styleId, ctx) {
+  const { store, rating, tone, kws } = ctx;
+  const cls = rating <= 2 ? 'low' : rating === 3 ? 'mid' : 'high';
+  const sign = SIGN[tone](store);
+  let body = '';
+
+  if (styleId === 'warm') {
+    const parts = [OPENERS[tone][cls](store, rating)];
+    const picked = pickWarm(kws, cls);
+    if (picked.length) picked.forEach(k => parts.push(KW_LONG[k][tone]));
+    else parts.push(DEFAULT_LINE[cls][tone]);
+    parts.push(RATING_LINE[cls][tone]);
+    body = parts.join(' ');
+  } else if (styleId === 'short') {
+    const parts = [SHORT_OPENERS[tone][cls](store, rating)];
+    const shortKw = cls === 'low' ? (kws.find(x => x !== 'reorder') || null) : (kws[0] || null);
+    parts.push(shortKw ? KW_SHORT[shortKw][tone] : SHORT_DEFAULT[cls][tone]);
+    parts.push(SHORT_CLOSE[tone][cls]);
+    body = parts.join(' ');
+  } else { /* invite */
+    const parts = [OPENERS[tone][cls](store, rating)];
+    const k = kws.find(x => x !== 'reorder');
+    if (k) parts.push(KW_LONG[k][tone]);
+    parts.push(INVITE[cls][tone]);
+    body = parts.join(' ');
+  }
+  return body + '\n' + sign;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. 상태 · UI
+   ══════════════════════════════════════════════════════════════ */
+const state = { rating: 5, tone: 'friendly', selected: new Set(), auto: new Set(), lastOut: [] };
+
+const $  = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+
+function detectFromText(text) {
+  return KWS.filter(k => k.re.test(text)).map(k => k.id);
+}
+
+function renderKwChips() {
+  $('#kwRow').innerHTML = KWS.map(k => `
+    <button type="button" class="kw-chip${state.selected.has(k.id) ? ' is-on' : ''}" data-kw="${k.id}" aria-pressed="${state.selected.has(k.id)}">
+      <span aria-hidden="true">${k.icon}</span>${k.label}
+    </button>`).join('');
+}
+
+function renderKwState() {
+  $$('.kw-chip').forEach(c => {
+    const on = state.selected.has(c.dataset.kw);
+    c.classList.toggle('is-on', on);
+    c.setAttribute('aria-pressed', String(on));
+  });
+}
+
+function renderAutoLine() {
+  const line = $('#autoLine');
+  if (state.auto.size) {
+    const names = KWS.filter(k => state.auto.has(k.id)).map(k => `${k.icon} ${k.label}`).join(' · ');
+    line.textContent = `🔍 리뷰에서 감지됨: ${names}`;
+    line.hidden = false;
+  } else {
+    line.hidden = true; line.textContent = '';
+  }
+}
+
+function updateAuto() {
+  const det = detectFromText($('#reviewText').value);
+  det.forEach(id => state.selected.add(id));
+  state.auto = new Set(det);
+  renderKwState();
+  renderAutoLine();
+}
+
+function updateCharCount() {
+  $('#charCount').textContent = $('#reviewText').value.length + '자';
+}
+
+function renderRating() {
+  $$('.rate-btn').forEach(b => {
+    const on = Number(b.dataset.rating) === state.rating;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-checked', String(on));
+  });
+}
+
+function renderTone() {
+  $$('.tone-btn').forEach(b => {
+    const on = b.dataset.tone === state.tone;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+
+/* ── 결과 렌더 ── */
+function renderResults(out, ms, ctx) {
+  const recId = ctx.rating <= 3 ? 'warm' : 'invite';
+  const meta = ms < 0.1 ? '<0.1ms' : ms.toFixed(2) + 'ms';
+
+  $('#resultsEmpty').hidden = true;
+  $('#resultsHead').hidden = false;
+  $('#resultsFoot').hidden = false;
+  $('#genMeta').textContent = `⚡ ${meta} 즉시 완성 · ${ctx.store}`;
+
+  $('#replyList').innerHTML = out.map(o => `
+    <article class="reply-card${o.id === recId ? ' is-rec' : ''}" data-style="${o.id}">
+      <div class="rc-head">
+        <div class="rc-title"><span class="rc-ico" aria-hidden="true">${o.ico}</span><b>${o.name}</b>${o.id === recId ? '<span class="rc-rec">추천</span>' : ''}</div>
+        <span class="rc-desc">${o.desc}</span>
+      </div>
+      <p class="rc-text">${esc(o.text)}</p>
+      <div class="rc-foot">
+        <span class="rc-len">공백 포함 ${o.text.length}자</span>
+        <button type="button" class="copy-btn" data-style="${o.id}">복사</button>
+      </div>
+    </article>`).join('');
+}
+
+function esc(t) {
+  return String(t).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+/* ── 생성 ── */
+function generate() {
+  const text = $('#reviewText').value.trim();
+  const ctx = {
+    store: ($('#storeName').value.trim() || '우리 매장'),
+    rating: state.rating,
+    tone: state.tone,
+    kws: orderedKws(state.selected)
+  };
+  const hint = $('#formHint');
+
+  if (!text && ctx.kws.length === 0) {
+    hint.textContent = '손님 리뷰를 입력하거나 상황 키워드를 하나 이상 선택해 주세요.';
+    hint.hidden = false;
+    showToast('리뷰를 입력하거나 상황 키워드를 골라주세요 🙏');
+    $('#reviewText').focus();
+    return;
+  }
+  hint.hidden = true;
+
+  const t0 = performance.now();
+  const out = STYLES.map(s => ({ ...s, text: buildReply(s.id, ctx) }));
+  const ms = performance.now() - t0;
+
+  state.lastOut = out; state.lastCtx = ctx; state.lastMs = ms;
+  renderResults(out, ms, ctx);
+
+  const resultEl = $('#results');
+  if (window.matchMedia('(max-width: 979px)').matches) {
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+/* ── 복사 ── */
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* fallback */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+async function handleReplyCopy(btn) {
+  const item = state.lastOut.find(o => o.id === btn.dataset.style);
+  if (!item) return;
+  window.__lastReplyCopied = item.text;
+  const ok = await copyText(item.text);
+  if (ok) {
+    showToast(`✅ ‘${item.name}’ 답글이 복사됐어요! 리뷰에 붙여넣어 보내보세요.`);
+    btn.textContent = '복사됨 ✓'; btn.classList.add('is-done');
+    setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('is-done'); }, 1600);
+  } else {
+    showToast('⚠️ 복사에 실패했어요. 내용을 길게 눌러 직접 복사해 주세요.');
+  }
+}
+
+async function handleCopyAll() {
+  if (!state.lastOut.length) return;
+  const all = state.lastOut.map((o, i) => `[${i + 1}] ${o.ico} ${o.name}\n${o.text}`).join('\n\n');
+  window.__lastReplyAll = all;
+  const ok = await copyText(all);
+  showToast(ok ? '✅ 3가지 답글을 한 번에 복사했어요!' : '⚠️ 복사에 실패했어요. 직접 길게 눌러 복사해 주세요.');
+}
+
+/* ── 이벤트 ── */
+$('#ratingRow').addEventListener('click', e => {
+  const b = e.target.closest('.rate-btn'); if (!b) return;
+  state.rating = Number(b.dataset.rating);
+  renderRating();
+});
+
+$('#toneRow').addEventListener('click', e => {
+  const b = e.target.closest('.tone-btn'); if (!b) return;
+  state.tone = b.dataset.tone;
+  renderTone();
+});
+
+$('#kwRow').addEventListener('click', e => {
+  const b = e.target.closest('.kw-chip'); if (!b) return;
+  const id = b.dataset.kw;
+  if (state.selected.has(id)) state.selected.delete(id); else state.selected.add(id);
+  renderKwState();
+});
+
+$('#reviewText').addEventListener('input', () => { updateAuto(); updateCharCount(); });
+
+$$('.sample-btn').forEach(b => b.addEventListener('click', () => {
+  const i = Number(b.dataset.sample);
+  const s = SAMPLES[i];
+  $('#reviewText').value = s.text;
+  state.rating = s.rating;
+  state.selected = new Set(detectFromText(s.text));
+  state.auto = new Set(state.selected);
+  renderRating(); renderKwState(); renderAutoLine(); updateCharCount();
+  $('#formHint').hidden = true;
+}));
+
+$('#genBtn').addEventListener('click', generate);
+
+$('#replyList').addEventListener('click', e => {
+  const b = e.target.closest('.copy-btn'); if (!b) return;
+  handleReplyCopy(b);
+});
+
+$('#copyAllBtn').addEventListener('click', handleCopyAll);
+
+/* 시작 */
+renderKwChips();
+renderRating();
+renderTone();
+updateCharCount();
+</script>
+</body>
+</html>

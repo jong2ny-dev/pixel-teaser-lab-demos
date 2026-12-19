@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>예약매니저 | 1인 살롱 미니 예약 링크 · 무명 네일룸 (샘플)</title>
+<meta name="description" content="시술 코스, 날짜, 시간을 고르면 카톡·문자로 보낼 예약 요약 카드가 완성되는 1인 샵 예약 링크페이지 샘플입니다.">
+<style>
+  :root{
+    --bg:#FAF4EF; --card:#FFFFFF; --paper:#FFFDFB; --ink:#33241F; --sub:#8B7A71;
+    --rose:#B85772; --rose-dark:#8C3F55; --rose-soft:#F8E7EB; --rose-soft2:#FCF3F5;
+    --ok:#2C8A66; --ok-soft:#E3F4EC; --line:#EFE2D8; --line2:#E4D3C7;
+    --ring:rgba(184,87,114,.20);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.5; word-break:keep-all;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","NanumSquareRound",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,textarea{font-family:inherit}
+  .container{max-width:1080px; margin:0 auto; padding:0 16px 118px}
+
+  /* ── hero ── */
+  .hero{max-width:1080px; margin:0 auto; padding:16px 16px 6px}
+  .hero-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px}
+  .sample-pill{display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; letter-spacing:.01em; color:var(--rose-dark); background:var(--rose-soft); padding:5px 10px; border-radius:999px}
+  .hero-phone{font-size:12px; font-weight:800; color:var(--rose-dark); text-decoration:none; background:#fff; border:1.5px solid var(--line); padding:6px 11px; border-radius:999px; white-space:nowrap}
+  .shop-id{display:flex; align-items:center; gap:12px}
+  .shop-logo{width:52px; height:52px; border-radius:18px; background:linear-gradient(145deg,#C96A85,#9A4761); color:#fff; display:grid; place-items:center; font-size:22px; font-weight:900; flex:none; box-shadow:0 8px 18px rgba(140,63,85,.28); letter-spacing:-.02em}
+  .shop-name{font-size:24px; font-weight:900; letter-spacing:-.035em; line-height:1.2}
+  .shop-tag{font-size:12px; color:var(--sub); margin-top:2px}
+  .hero-line{margin:14px 2px 8px; font-size:17px; font-weight:800; letter-spacing:-.025em; line-height:1.45}
+  .hero-line em{font-style:normal; color:var(--rose)}
+  .shop-meta{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+  .shop-meta li{font-size:11.5px; font-weight:600; color:#6E5A51; background:#fff; border:1px solid var(--line); padding:6px 10px; border-radius:999px}
+
+  /* ── sections ── */
+  .block{margin-bottom:16px}
+  .sec-head{display:flex; align-items:center; gap:8px; margin:0 2px 10px}
+  .sec-no{font-size:11px; font-weight:900; color:var(--rose-dark); background:var(--rose-soft); padding:3px 8px; border-radius:999px; letter-spacing:.05em; flex:none}
+  .sec-head h2{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.025em}
+  .sec-sub{margin-left:auto; font-size:11.5px; color:var(--sub)}
+
+  /* courses */
+  .course-list{display:flex; flex-direction:column; gap:8px}
+  .course{display:flex; align-items:center; gap:11px; width:100%; padding:13px 14px; border-radius:18px; border:1.5px solid var(--line); background:#fff; text-align:left; cursor:pointer; transition:all .15s; color:var(--ink)}
+  .course:active{transform:scale(.99)}
+  .c-radio{width:22px; height:22px; border-radius:50%; border:1.5px solid var(--line2); background:#fff; flex:none; display:grid; place-items:center; transition:all .15s}
+  .c-radio::after{content:""; width:10px; height:10px; border-radius:50%; background:var(--rose); transform:scale(0); transition:transform .15s}
+  .c-info{display:flex; flex-direction:column; min-width:0; flex:1; gap:1px}
+  .c-name{display:flex; align-items:center; gap:6px; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.35}
+  .c-badge{font-size:9.5px; font-weight:800; color:#fff; background:var(--rose); padding:2px 6px; border-radius:6px; letter-spacing:0; flex:none}
+  .c-desc{font-size:12px; color:var(--sub); line-height:1.4}
+  .c-meta{font-size:11.5px; font-weight:700; color:var(--rose-dark); margin-top:3px}
+  .c-price{font-size:16px; font-weight:900; letter-spacing:-.02em; white-space:nowrap; flex:none}
+  .c-price small{font-size:11px; font-weight:700; margin-left:1px}
+  .course.is-on{border-color:var(--rose); background:var(--rose-soft2); box-shadow:0 6px 16px var(--ring)}
+  .course.is-on .c-radio{border-color:var(--rose); background:#fff}
+  .course.is-on .c-radio::after{transform:scale(1)}
+  .course:focus-visible{outline:2px solid var(--rose); outline-offset:2px}
+
+  /* dates */
+  .date-strip{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 8px; scroll-snap-type:x proximity; scrollbar-width:none; -ms-overflow-style:none}
+  .date-strip::-webkit-scrollbar{display:none}
+  .date-chip{flex:0 0 auto; width:60px; display:flex; flex-direction:column; align-items:center; gap:0; padding:9px 0 7px; border-radius:16px; border:1.5px solid var(--line); background:#fff; cursor:pointer; scroll-snap-align:start; color:var(--ink); transition:all .15s}
+  .d-wd{font-size:10.5px; font-weight:800; color:var(--sub); letter-spacing:.02em}
+  .d-day{font-size:20px; font-weight:900; letter-spacing:-.02em; line-height:1.25}
+  .d-sub{font-size:9.5px; font-weight:700; color:var(--sub); min-height:13px; line-height:13px}
+  .date-chip.is-on{background:var(--rose); border-color:var(--rose); color:#fff; box-shadow:0 6px 14px var(--ring)}
+  .date-chip.is-on .d-wd,.date-chip.is-on .d-sub{color:rgba(255,255,255,.9)}
+  .date-chip:disabled{background:#F6EFEA; border-color:#EFE2D8; color:#C4B5AD; cursor:not-allowed}
+  .date-chip:disabled .d-sub{color:#C4798A}
+  .date-chip:focus-visible{outline:2px solid var(--rose); outline-offset:2px}
+
+  /* slots */
+  .slot-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+  .slot{display:flex; flex-direction:column; align-items:center; gap:1px; padding:11px 4px 8px; border-radius:14px; border:1.5px solid var(--line); background:#fff; cursor:pointer; transition:all .15s; color:var(--ink)}
+  .slot-time{font-size:14.5px; font-weight:800; letter-spacing:-.01em; line-height:1.3}
+  .slot-state{font-size:10px; font-weight:700; color:var(--ok)}
+  .slot:disabled{background:#F7F1EC; border-color:#EFE2D8; color:#B6A79F; cursor:not-allowed}
+  .slot:disabled .slot-state{color:#B6A79F}
+  .slot.is-on{background:var(--rose); border-color:var(--rose); color:#fff; box-shadow:0 6px 14px var(--ring)}
+  .slot.is-on .slot-state{color:rgba(255,255,255,.9)}
+  .slot:focus-visible{outline:2px solid var(--rose); outline-offset:2px}
+  .slot-empty{padding:16px; border:1.5px dashed var(--line2); border-radius:16px; text-align:center; font-size:12.5px; color:var(--sub); background:#fff}
+  .legend{display:flex; gap:12px; flex-wrap:wrap; margin-top:9px; font-size:11px; color:var(--sub); padding:0 2px}
+  .legend span{display:inline-flex; align-items:center; gap:5px}
+  .legend i{width:9px; height:9px; border-radius:50%; display:inline-block}
+  .legend i.ok{background:var(--ok)} .legend i.off{background:#C9B9B0} .legend i.short{background:var(--rose)}
+
+  /* guest fields */
+  .field{margin-bottom:8px}
+  .field input,.field textarea{width:100%; padding:13px 14px; border-radius:14px; border:1.5px solid var(--line); background:#fff; font-size:13.5px; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s}
+  .field textarea{resize:none; min-height:72px; line-height:1.5}
+  .field input::placeholder,.field textarea::placeholder{color:#B9AAA1}
+  .field input:focus,.field textarea:focus{border-color:var(--rose); box-shadow:0 0 0 4px var(--ring)}
+
+  /* summary */
+  .resv-card{padding:16px; border-radius:22px; border:1.5px solid var(--line2); background:#fff; box-shadow:0 12px 28px rgba(120,70,60,.08)}
+  .resv-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+  .resv-head h2{margin:0; font-size:16px; font-weight:800; letter-spacing:-.02em}
+  .resv-badge{font-size:10.5px; font-weight:800; padding:4px 9px; border-radius:999px; background:#F4EEE9; color:var(--sub); transition:all .2s}
+  .resv-badge.is-ready{background:var(--ok-soft); color:var(--ok)}
+  .resv-empty{text-align:center; padding:10px 4px 14px}
+  .resv-empty-ico{font-size:30px; line-height:1}
+  .resv-empty p{margin:8px 0 10px; font-size:12.5px; color:var(--sub); line-height:1.55}
+  .resv-checks{list-style:none; margin:0 auto; padding:10px 12px; display:flex; flex-direction:column; gap:5px; text-align:left; background:#FBF7F4; border-radius:12px; max-width:260px}
+  .resv-checks li{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--sub)}
+  .resv-checks li::before{content:""; width:14px; height:14px; border-radius:50%; border:1.5px solid #D5C5BB; flex:none; background:#fff}
+  .resv-checks li.ok{color:var(--ink)}
+  .resv-checks li.ok::before{content:"✓"; border-color:var(--rose); background:var(--rose); color:#fff; font-size:9px; font-weight:900; display:grid; place-items:center}
+  .resv-rows{list-style:none; margin:0 0 12px; padding:0}
+  .resv-rows li{display:flex; align-items:baseline; gap:10px; padding:9px 0; border-bottom:1px dashed var(--line); font-size:13px}
+  .resv-rows li:last-child{border-bottom:0}
+  .resv-rows span{width:52px; flex:none; font-size:11.5px; font-weight:700; color:var(--sub)}
+  .resv-rows b{font-weight:800; letter-spacing:-.015em; line-height:1.45}
+  .resv-rows b em{font-style:normal; font-weight:600; font-size:11.5px; color:var(--sub); margin-left:5px}
+  .resv-rows b.price{color:var(--rose-dark); font-size:16px; font-weight:900}
+  .resv-note{margin:8px 0 0; font-size:11px; color:var(--sub); line-height:1.5}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; border:0; border-radius:15px; padding:15px 16px; font-size:14.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer; transition:transform .08s ease, box-shadow .15s, opacity .15s}
+  .btn:active{transform:scale(.985)}
+  .btn:focus-visible{outline:2px solid var(--rose); outline-offset:2px}
+  .btn-primary{background:var(--rose); color:#fff; box-shadow:0 8px 18px var(--ring)}
+  .btn:disabled{opacity:.42; box-shadow:none; cursor:not-allowed; transform:none}
+
+  /* notice */
+  .notice{background:var(--paper); border:1.5px solid var(--line); border-radius:20px; padding:16px; margin-top:16px}
+  .notice h2{margin:0 0 10px; font-size:14.5px; font-weight:800; letter-spacing:-.02em}
+  .notice ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+  .notice li{position:relative; padding-left:13px; font-size:12px; color:#5B4A42; line-height:1.55}
+  .notice li::before{content:""; position:absolute; left:2px; top:7px; width:5px; height:5px; border-radius:50%; background:var(--rose)}
+  .notice li b{font-weight:800; color:var(--ink)}
+
+  .footer{text-align:center; font-size:11.5px; color:var(--sub); padding:22px 12px 0; line-height:1.6}
+
+  /* sticky bar (mobile) */
+  .sticky-bar{position:fixed; left:0; right:0; bottom:0; z-index:30; display:flex; align-items:center; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,253,251,.97); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(120,70,60,.10)}
+  .sticky-info{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.3}
+  .sticky-info span{font-size:10.5px; font-weight:700; color:var(--sub)}
+  .sticky-info strong{font-size:13px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .sticky-bar .btn{width:auto; padding:13px 14px; font-size:13px; border-radius:13px; flex:none; white-space:nowrap}
+
+  .toast{position:fixed; left:50%; bottom:92px; transform:translate(-50%, 8px); background:#2C1E19; color:#fff; padding:11px 16px; border-radius:999px; font-size:12.5px; font-weight:700; opacity:0; pointer-events:none; transition:all .22s; z-index:50; max-width:calc(100vw - 32px); text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  /* desktop */
+  @media (min-width:720px){
+    .hero{padding:26px 16px 8px}
+    .shop-name{font-size:30px}
+    .hero-line{font-size:20px}
+    .slot-grid{grid-template-columns:repeat(4,1fr)}
+    .course-list{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .resv-rows li{font-size:13.5px}
+  }
+  @media (min-width:980px){
+    .layout{display:grid; grid-template-columns:minmax(0,1fr) 392px; gap:22px; align-items:start}
+    .col-side{position:sticky; top:20px}
+    .container{padding-bottom:60px}
+    .sticky-bar{display:none}
+    .toast{bottom:30px}
+    .notice{margin-top:14px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="hero-top">
+      <span class="sample-pill">픽셀티저랩 DEMO SAMPLE · 가상 업체</span>
+      <a class="hero-phone" href="tel:01056780000">📞 010-5678-0000</a>
+    </div>
+    <div class="shop-id">
+      <div class="shop-logo" aria-hidden="true">무</div>
+      <div>
+        <div class="shop-name">무명 네일룸</div>
+        <div class="shop-tag">1인 프라이빗 네일 스튜디오 · 서울 강남</div>
+      </div>
+    </div>
+    <p class="hero-line">오늘도 손끝에 예쁜 <em>달빛</em> 한 스푼 💅</p>
+    <ul class="shop-meta">
+      <li>🕙 화–일 10:00–20:00 · 월요일 휴무</li>
+      <li>📍 서울 강남구 가상로 12, 3층 (가상 주소)</li>
+    </ul>
+  </header>
+
+  <main class="container">
+    <div class="layout">
+      <div class="col-main">
+        <section class="block" aria-labelledby="sec1">
+          <div class="sec-head"><span class="sec-no">01</span><h2 id="sec1">코스 선택</h2><span class="sec-sub">한 가지 코스를 골라주세요</span></div>
+          <div class="course-list" id="courseList" role="group" aria-label="시술 코스 선택"></div>
+        </section>
+
+        <section class="block" aria-labelledby="sec2">
+          <div class="sec-head"><span class="sec-no">02</span><h2 id="sec2">날짜 선택</h2><span class="sec-sub">앞으로 2주</span></div>
+          <div class="date-strip" id="dateStrip" role="group" aria-label="예약 날짜 선택"></div>
+        </section>
+
+        <section class="block" aria-labelledby="sec3">
+          <div class="sec-head"><span class="sec-no">03</span><h2 id="sec3">시간 선택</h2><span class="sec-sub">빈 시간만 열려 있어요</span></div>
+          <div class="slot-grid" id="slotGrid" role="group" aria-label="예약 시간 선택" hidden></div>
+          <div class="slot-empty" id="slotEmpty">날짜를 먼저 선택하면 예약 가능한 시간이 보여요.</div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="ok"></i>예약 가능</span>
+            <span><i class="off"></i>마감</span>
+            <span><i class="short"></i>코스 시간이 부족해요</span>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="sec4">
+          <div class="sec-head"><span class="sec-no">04</span><h2 id="sec4">예약자 정보</h2><span class="sec-sub">선택 입력</span></div>
+          <div class="field"><input id="guestName" type="text" maxlength="20" autocomplete="name" placeholder="이름 (예: 홍길동)"></div>
+          <div class="field"><textarea id="guestNote" rows="2" maxlength="120" placeholder="요청사항 (예: 손톱이 짧아요, 첫 방문이에요)"></textarea></div>
+        </section>
+      </div>
+
+      <aside class="col-side" aria-label="예약 요약과 안내">
+        <section class="resv-card" id="resvCard">
+          <div class="resv-head">
+            <h2>예약 요약 카드</h2>
+            <span class="resv-badge" id="resvBadge">신청 전</span>
+          </div>
+          <div id="resvBody"></div>
+          <button type="button" class="btn btn-primary" id="copyBtn" disabled>💬 예약 요약 복사 (카톡·문자용)</button>
+          <p class="resv-note">복사한 문구를 사장님 카카오톡 채널이나 문자로 보내주시면 예약이 접수돼요.</p>
+        </section>
+
+        <section class="notice" aria-labelledby="noticeTitle">
+          <h2 id="noticeTitle">📌 예약 전 꼭 읽어주세요</h2>
+          <ul>
+            <li>이 페이지는 <b>예약 신청서</b>예요. 사장님 확인 문자를 받으시면 예약이 <b>확정</b>돼요.</li>
+            <li>첫 방문은 <b>5분 전</b> 도착 부탁드려요. 늦으실 것 같으면 미리 문자 주세요.</li>
+            <li>손톱 손상·타샵 체인지 손톱은 시술이 어려울 수 있어요. 사전에 상담해 주세요.</li>
+            <li>예약 변경·취소는 <b>24시간 전</b>까지 무료예요. 당일 취소·노쇼는 다음 예약이 제한될 수 있어요.</li>
+            <li>주차 공간이 없어 대중교통 이용을 추천해요. 인근 공영주차장 30분 할인 지원.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="footer">© 픽셀티저랩 샘플 · 무명 네일룸·주소·전화번호는 모두 가상입니다.</footer>
+  </main>
+
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-info">
+      <span>예약 요약</span>
+      <strong id="stickySummary">코스·날짜·시간을 선택해 주세요</strong>
+    </div>
+    <button type="button" class="btn btn-primary" id="stickyCopy" disabled>💬 요약 복사</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   매장 설정 — 실제 매장명·코스·가격·시간만 바꾸면 됩니다.
+   ══════════════════════════════════════════════════════════════ */
+const SHOP = {
+  name: '무명 네일룸',
+  openMin: 10 * 60,    // 10:00
+  closeMin: 20 * 60,   // 20:00
+  closedWeekdays: [1], // 월요일 휴무 (0=일 … 6=토)
+  phone: '010-5678-0000'
+};
+
+const COURSES = [
+  { id: 'c1', name: '기본 젤 원컬러', desc: '단정한 한 가지 컬러로 깔끔하게', min: 60, price: 45000, badge: '대표' },
+  { id: 'c2', name: '시즌 아트 3개', desc: '이달의 시즌 포인트 아트 3손가락', min: 80, price: 65000, badge: '인기' },
+  { id: 'c3', name: '프렌치·글리터 풀아트', desc: '프렌치·글리터·스톤 마감', min: 95, price: 79000, badge: '' },
+  { id: 'c4', name: '손+발 동시 케어', desc: '젤 손 + 발 케어를 한 번에', min: 120, price: 110000, badge: '' }
+];
+
+const SLOTS = [
+  { label: '10:00', min: 600 }, { label: '11:30', min: 690 }, { label: '13:00', min: 780 },
+  { label: '14:30', min: 870 }, { label: '16:00', min: 960 }, { label: '17:30', min: 1050 },
+  { label: '19:00', min: 1140 }
+];
+
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+
+function buildDates() {
+  const arr = [];
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() + i);
+    const dow = d.getDay();
+    arr.push({
+      key: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+      date: d, dow,
+      closed: SHOP.closedWeekdays.includes(dow),
+      full: `${d.getMonth() + 1}월 ${d.getDate()}일 ${WD[dow]}요일`
+    });
+  }
+  return arr;
+}
+const DATES = buildDates();
+
+const state = { courseId: COURSES[0].id, dateKey: null, slotIdx: null, name: '', note: '' };
+
+const $  = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+
+function courseById(id) { return COURSES.find(c => c.id === id) || null; }
+function dateIndexByKey(key) { return DATES.findIndex(d => d.key === key); }
+function dateByKey(key) { return DATES.find(d => d.key === key) || null; }
+
+/* 예약 가능 여부: 예약된 시간 or 코스 시간이 영업 종료를 넘기면 불가 */
+function slotStatus(dateIndex, slotIdx, course) {
+  const booked = ((dateIndex * 2 + slotIdx * 3) % 7) === 0;
+  if (booked) return 'booked';
+  if (SLOTS[slotIdx].min + course.min > SHOP.closeMin) return 'short';
+  return 'ok';
+}
+
+function formatTime(min) {
+  const h = Math.floor(min / 60), m = min % 60;
+  const ampm = h < 12 ? '오전' : '오후';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${ampm} ${h12}:${String(m).padStart(2, '0')}`;
+}
+function formatDate(dinfo) {
+  return `${dinfo.date.getMonth() + 1}월 ${dinfo.date.getDate()}일 (${WD[dinfo.dow]})`;
+}
+
+/* ── 코스 렌더 ── */
+function renderCourses() {
+  $('#courseList').innerHTML = COURSES.map(c => `
+    <button type="button" class="course${c.id === state.courseId ? ' is-on' : ''}" data-course="${c.id}" aria-pressed="${c.id === state.courseId}">
+      <span class="c-radio" aria-hidden="true"></span>
+      <span class="c-info">
+        <span class="c-name">${c.name}${c.badge ? `<span class="c-badge">${c.badge}</span>` : ''}</span>
+        <span class="c-desc">${c.desc}</span>
+        <span class="c-meta">⏱ 약 ${c.min}분</span>
+      </span>
+      <span class="c-price">${c.price.toLocaleString('ko-KR')}<small>원</small></span>
+    </button>`).join('');
+}
+
+/* ── 날짜 렌더 ── */
+function renderDates() {
+  $('#dateStrip').innerHTML = DATES.map((d, i) => {
+    const wdLabel = i === 0 ? '오늘' : i === 1 ? '내일' : WD[d.dow];
+    const monthNote = d.date.getMonth() !== TODAY.getMonth() ? `${d.date.getMonth() + 1}월` : '';
+    const sub = d.closed ? '휴무' : monthNote;
+    return `<button type="button" class="date-chip${d.key === state.dateKey ? ' is-on' : ''}" data-date="${d.key}"
+        ${d.closed ? 'disabled' : ''} aria-pressed="${d.key === state.dateKey}"
+        aria-label="${d.full}${d.closed ? ' (휴무)' : ''}">
+        <span class="d-wd">${wdLabel}</span><span class="d-day">${d.date.getDate()}</span><span class="d-sub">${sub}</span>
+      </button>`;
+  }).join('');
+}
+
+/* ── 시간 렌더 ── */
+function renderSlots() {
+  const di = dateIndexByKey(state.dateKey);
+  const grid = $('#slotGrid'), empty = $('#slotEmpty');
+  if (di < 0) {
+    grid.hidden = true; grid.innerHTML = '';
+    empty.hidden = false;
+    return;
+  }
+  const course = courseById(state.courseId);
+  empty.hidden = true; grid.hidden = false;
+  grid.innerHTML = SLOTS.map((s, si) => {
+    const st = slotStatus(di, si, course);
+    const on = state.slotIdx === si && st === 'ok';
+    const label = st === 'ok' ? '예약 가능' : st === 'booked' ? '마감' : '시간 부족';
+    return `<button type="button" class="slot${on ? ' is-on' : ''}" data-slot="${si}" aria-pressed="${on}"
+        ${st === 'ok' ? '' : 'disabled'} aria-label="${s.label} ${label}">
+        <span class="slot-time">${s.label}</span><span class="slot-state">${label}</span>
+      </button>`;
+  }).join('');
+}
+
+/* ── 선택 상태 정리 ── */
+function validateSelection() {
+  const di = dateIndexByKey(state.dateKey);
+  if (di < 0) { state.slotIdx = null; return; }
+  const course = courseById(state.courseId);
+  if (state.slotIdx !== null && slotStatus(di, state.slotIdx, course) !== 'ok') state.slotIdx = null;
+}
+
+function getSelection() {
+  const course = courseById(state.courseId);
+  const dinfo = dateByKey(state.dateKey);
+  const di = dinfo ? dateIndexByKey(state.dateKey) : -1;
+  const slot = state.slotIdx !== null ? SLOTS[state.slotIdx] : null;
+  const slotOk = !!(dinfo && slot && slotStatus(di, state.slotIdx, course) === 'ok');
+  return { course, dinfo, slot: slotOk ? slot : null, complete: !!(course && dinfo && slotOk) };
+}
+
+/* ── 예약 요약 문구 ── */
+function buildResvText() {
+  const s = getSelection();
+  if (!s.complete) return '';
+  const lines = [
+    `[${SHOP.name} · 예약 신청]`,
+    `· 코스: ${s.course.name} (약 ${s.course.min}분)`,
+    `· 일시: ${formatDate(s.dinfo)} ${formatTime(s.slot.min)}`,
+    `· 금액: ${won(s.course.price)}`
+  ];
+  if (state.name.trim()) lines.push(`· 예약자: ${state.name.trim()}`);
+  if (state.note.trim()) lines.push(`· 요청사항: ${state.note.trim()}`);
+  lines.push('→ 사장님 확인 후 예약 확정 문자를 보내드려요 :)');
+  return lines.join('\n');
+}
+
+/* ── 요약 카드 렌더 ── */
+function renderSummary() {
+  const s = getSelection();
+  const body = $('#resvBody');
+  const badge = $('#resvBadge');
+
+  if (!s.complete) {
+    badge.textContent = '신청 전'; badge.classList.remove('is-ready');
+    const di = dateIndexByKey(state.dateKey);
+    const dateLine = s.dinfo ? `${formatDate(s.dinfo)}` : '아직 선택 전';
+    const slotLine = s.slot ? formatTime(s.slot.min) : '아직 선택 전';
+    const courseLine = s.course ? `${s.course.name}` : '아직 선택 전';
+    body.innerHTML = `
+      <div class="resv-empty">
+        <div class="resv-empty-ico" aria-hidden="true">🗓️</div>
+        <p>코스·날짜·시간을 고르면<br>예약 요약 카드가 완성돼요.</p>
+        <ul class="resv-checks">
+          <li class="ok">코스: ${courseLine}</li>
+          <li class="${s.dinfo ? 'ok' : ''}">날짜: ${dateLine}${di < 0 && s.dinfo ? '' : ''}</li>
+          <li class="${s.slot ? 'ok' : ''}">시간: ${slotLine}</li>
+        </ul>
+      </div>`;
+  } else {
+    badge.textContent = '준비 완료'; badge.classList.add('is-ready');
+    const rows = [];
+    rows.push(`<li><span>코스</span><b>${s.course.name}<em>약 ${s.course.min}분</em></b></li>`);
+    rows.push(`<li><span>일시</span><b>${formatDate(s.dinfo)} ${formatTime(s.slot.min)}</b></li>`);
+    rows.push(`<li><span>금액</span><b class="price">${won(s.course.price)}</b></li>`);
+    if (state.name.trim()) rows.push(`<li><span>예약자</span><b>${esc(state.name.trim())}</b></li>`);
+    if (state.note.trim()) rows.push(`<li><span>요청</span><b>${esc(state.note.trim())}</b></li>`);
+    body.innerHTML = `<ul class="resv-rows">${rows.join('')}</ul>`;
+  }
+
+  $('#copyBtn').disabled = !s.complete;
+  $('#stickyCopy').disabled = !s.complete;
+  $('#stickySummary').textContent = s.complete
+    ? `${s.course.name} · ${s.dinfo.date.getMonth() + 1}/${s.dinfo.date.getDate()} (${WD[s.dinfo.dow]}) ${s.slot.label} · ${won(s.course.price)}`
+    : '코스·날짜·시간을 선택해 주세요';
+}
+
+function esc(t) {
+  return String(t).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function renderAll() {
+  renderCourses();
+  renderDates();
+  renderSlots();
+  renderSummary();
+}
+
+/* ── 클립보드 복사 ── */
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* fallback */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+async function handleCopy() {
+  const text = buildResvText();
+  if (!text) { showToast('코스·날짜·시간을 먼저 모두 선택해 주세요 🙂'); return; }
+  window.__lastResvText = text;
+  const ok = await copyText(text);
+  showToast(ok ? '✅ 예약 요약이 복사됐어요! 카톡·문자에 붙여넣어 보내주세요.' : '⚠️ 복사에 실패했어요. 화면의 내용을 길게 눌러 직접 복사해 주세요.');
+}
+
+/* ── 이벤트 ── */
+$('#courseList').addEventListener('click', e => {
+  const btn = e.target.closest('.course');
+  if (!btn) return;
+  state.courseId = btn.dataset.course;
+  validateSelection();
+  renderCourses(); renderSlots(); renderSummary();
+});
+
+$('#dateStrip').addEventListener('click', e => {
+  const btn = e.target.closest('.date-chip');
+  if (!btn || btn.disabled) return;
+  state.dateKey = btn.dataset.date;
+  validateSelection();
+  renderDates(); renderSlots(); renderSummary();
+});
+
+$('#slotGrid').addEventListener('click', e => {
+  const btn = e.target.closest('.slot');
+  if (!btn || btn.disabled) return;
+  state.slotIdx = Number(btn.dataset.slot);
+  renderSlots(); renderSummary();
+});
+
+$('#guestName').addEventListener('input', e => { state.name = e.target.value; renderSummary(); });
+$('#guestNote').addEventListener('input', e => { state.note = e.target.value; renderSummary(); });
+
+$('#copyBtn').addEventListener('click', handleCopy);
+$('#stickyCopy').addEventListener('click', handleCopy);
+
+/* 시작 */
+renderAll();
+</script>
+</body>
+</html>
